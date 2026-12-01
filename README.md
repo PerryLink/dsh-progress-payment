@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-progress-payment-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-progress-payment-hero-zh-light.webp" width="100%" alt="dsh-progress-payment 横幅：左侧标题与两行价值句；右侧本期签认卡（本期金额 50,763.60 元、申报 51,627.60、价差 −864.00、累计 614,145.00、累计比例 84.62%、needs_review）、3 条阻塞问题（超量 101.5>95、单价 65.00≠55.00、重复项 ×2 不计入）和导出条（底稿 8 行、1,291 B、UTF-8 BOM、sha256）；数字取自 quickstart 金标样例">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-hero-zh-light.webp" width="100%" alt="dsh-progress-payment 横幅：左侧标题与两行价值句；右侧本期签认卡（本期金额 50,763.60 元、申报 51,627.60、价差 −864.00、累计 614,145.00、累计比例 84.62%、needs_review）、3 条阻塞问题（超量 101.5>95、单价 65.00≠55.00、重复项 ×2 不计入）和导出条（底稿 8 行、1,291 B、UTF-8 BOM、sha256）；数字取自 quickstart 金标样例">
 </picture>
 
 # dsh-progress-payment
@@ -42,8 +42,8 @@ dsh plugin --profile <profile> add dsh-progress-payment
 - **不适合**：替代计价软件、结算审核或法律意见；判断变更签证、索赔、质量扣款、税率和支付比例是否成立（本包只按合同基准提示超量，不替你做变更审批）；扫描件/PDF/图片的 OCR（只收 CSV）；没有合同基准却要求独立核验量价的申报（没有基准时只能用申报自带值计算，并会在问题清单里留痕）。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-progress-payment-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-progress-payment-flow-v5-light.svg" width="100%" alt="dsh-progress-payment 结构：申报 CSV（7 列）与可选的合同基准 CSV（3 列）经 progress_ingest 生成一个批次；progress_audit 把 6 个清单项按超量、单价、重复三个轴逐项核对，给出本期金额与累计比例，汇总本期 50,763.60、累计 614,145.00（84.62%）、状态 needs_review；progress_export 把 8 行底稿写到 $DSH_HOME/dsh-progress-payment/exports/，重复行标是否计入=否">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-flow-v5-light.svg" width="100%" alt="dsh-progress-payment 结构：申报 CSV（7 列）与可选的合同基准 CSV（3 列）经 progress_ingest 生成一个批次；progress_audit 把 6 个清单项按超量、单价、重复三个轴逐项核对，给出本期金额与累计比例，汇总本期 50,763.60、累计 614,145.00（84.62%）、状态 needs_review；progress_export 把 8 行底稿写到 $DSH_HOME/dsh-progress-payment/exports/，重复行标是否计入=否">
 </picture>
 
 ## 三步上手
@@ -130,9 +130,9 @@ dsh plugin --profile <profile> add dsh-progress-payment
 node samples/quickstart/run.mjs --check
 ```
 
-![dsh-progress-payment quickstart 真实运行输出](docs/assets/quickstart.png)
+![dsh-progress-payment quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/quickstart.png)
 
-![dsh-progress-payment quickstart 真实运行输出](docs/assets/dsh-progress-payment-demo.gif)
+![dsh-progress-payment quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-demo.gif)
 
 *同一段真实运行的动图版本。*
 

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-progress-payment-hero-en-dark.webp">
-  <img src="docs/assets/dsh-progress-payment-hero-en-light.webp" width="100%" alt="dsh-progress-payment बैनर: बाईं ओर शीर्षक और मूल्य की दो पंक्तियाँ; दाईं ओर अवधि हस्ताक्षर कार्ड (अवधि राशि 50,763.60, घोषित 51,627.60, मूल्य समायोजन −864.00, संचित 614,145.00, संचित अनुपात 84.62%, needs_review), 3 अवरोधक समस्याएँ (मात्रा 101.5 > 95, मूल्य 65.00 ≠ 55.00, दोहराव ×2 गिना नहीं गया) और 8 पंक्तियों की निर्यात पट्टी (1,291 B, UTF-8 BOM, sha256); आँकड़े quickstart नमूने से">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-hero-en-light.webp" width="100%" alt="dsh-progress-payment बैनर: बाईं ओर शीर्षक और मूल्य की दो पंक्तियाँ; दाईं ओर अवधि हस्ताक्षर कार्ड (अवधि राशि 50,763.60, घोषित 51,627.60, मूल्य समायोजन −864.00, संचित 614,145.00, संचित अनुपात 84.62%, needs_review), 3 अवरोधक समस्याएँ (मात्रा 101.5 > 95, मूल्य 65.00 ≠ 55.00, दोहराव ×2 गिना नहीं गया) और 8 पंक्तियों की निर्यात पट्टी (1,291 B, UTF-8 BOM, sha256); आँकड़े quickstart नमूने से">
 </picture>
 
 # dsh-progress-payment
@@ -42,8 +42,8 @@ dsh plugin --profile <profile> add dsh-progress-payment
 - **अनुपयुक्त**: मापन/निपटान सॉफ़्टवेयर या कानूनी सलाह का विकल्प; यह तय करना कि कोई परिवर्तन आदेश, दावा, रोक, कर या भुगतान अनुपात मान्य है या नहीं (यह पैकेज अधिक मात्रा दिखाता है, परिवर्तन को मंज़ूरी नहीं देता); स्कैन किए PDF या चित्रों का OCR (केवल CSV); अनुबंध आधार-रेखा के बिना स्वतंत्र मात्रा-दर सत्यापन (आधार-रेखा के बिना घोषित मान ही उपयोग होते हैं और यह कमी समस्या-सूची में दर्ज रहती है)।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-progress-payment-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-progress-payment-flow-v5-light.svg" width="100%" alt="dsh-progress-payment संरचना: घोषणा CSV (7 कॉलम) और वैकल्पिक अनुबंध आधार-रेखा CSV (3 कॉलम) progress_ingest से एक बैच बनाते हैं; progress_audit छह मदों को तीन अक्षों (अतिरिक्त मात्रा, मूल्य, दोहराव) पर जाँचता है, अवधि राशि और संचित अनुपात निकालता है, सारांश needs_review देता है; progress_export 8 पंक्तियों की शीट $DSH_HOME/dsh-progress-payment/exports/ में लिखता है और दोहराव पंक्ति को गिना नहीं गया चिह्नित करता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-flow-v5-light.svg" width="100%" alt="dsh-progress-payment संरचना: घोषणा CSV (7 कॉलम) और वैकल्पिक अनुबंध आधार-रेखा CSV (3 कॉलम) progress_ingest से एक बैच बनाते हैं; progress_audit छह मदों को तीन अक्षों (अतिरिक्त मात्रा, मूल्य, दोहराव) पर जाँचता है, अवधि राशि और संचित अनुपात निकालता है, सारांश needs_review देता है; progress_export 8 पंक्तियों की शीट $DSH_HOME/dsh-progress-payment/exports/ में लिखता है और दोहराव पंक्ति को गिना नहीं गया चिह्नित करता है">
 </picture>
 
 ## तीन चरणों में शुरुआत
@@ -138,9 +138,9 @@ item_code,item_name,unit,contract_qty,contract_unit_price,period_qty,cumulative_
 node samples/quickstart/run.mjs --check
 ```
 
-![dsh-progress-payment quickstart का वास्तविक आउटपुट](docs/assets/quickstart.png)
+![dsh-progress-payment quickstart का वास्तविक आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/quickstart.png)
 
-![dsh-progress-payment quickstart का वास्तविक आउटपुट](docs/assets/dsh-progress-payment-demo.gif)
+![dsh-progress-payment quickstart का वास्तविक आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-demo.gif)
 
 *उसी असली रन का एनिमेटेड संस्करण।*
 

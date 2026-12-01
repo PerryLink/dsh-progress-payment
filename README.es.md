@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-progress-payment-hero-en-dark.webp">
-  <img src="docs/assets/dsh-progress-payment-hero-en-light.webp" width="100%" alt="Banner de dsh-progress-payment: a la izquierda el título y dos frases de valor; a la derecha la tarjeta de firmado del periodo (importe del periodo 50,763.60, declarado 51,627.60, ajuste de precio −864.00, acumulado 614,145.00, ratio acumulado 84.62%, needs_review), las 3 incidencias bloqueantes (exceso 101.5 > 95, precio 65.00 ≠ 55.00, duplicado ×2 no contado) y la tira de exportación de 8 filas (1,291 B, UTF-8 BOM, sha256); cifras del ejemplo quickstart">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-hero-en-light.webp" width="100%" alt="Banner de dsh-progress-payment: a la izquierda el título y dos frases de valor; a la derecha la tarjeta de firmado del periodo (importe del periodo 50,763.60, declarado 51,627.60, ajuste de precio −864.00, acumulado 614,145.00, ratio acumulado 84.62%, needs_review), las 3 incidencias bloqueantes (exceso 101.5 > 95, precio 65.00 ≠ 55.00, duplicado ×2 no contado) y la tira de exportación de 8 filas (1,291 B, UTF-8 BOM, sha256); cifras del ejemplo quickstart">
 </picture>
 
 # dsh-progress-payment
@@ -42,8 +42,8 @@ Toma la declaración de pago por avance del periodo que presenta el contratista 
 - **No encaja**: sustituir software de medición o liquidación, o asesoramiento legal; decidir si una modificación, reclamación, retención, impuesto o ratio de pago es válido (este paquete señala el exceso de cantidad pero no aprueba variaciones); OCR de PDF escaneados o imágenes (solo CSV); verificación independiente de cantidad y precio sin línea base del contrato (sin línea base se usan los valores declarados y la carencia queda registrada en la lista de problemas).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-progress-payment-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-progress-payment-flow-v5-light.svg" width="100%" alt="Estructura de dsh-progress-payment: un CSV de declaración (7 columnas) y un CSV opcional de línea base del contrato (3 columnas) pasan por progress_ingest y forman un lote; progress_audit comprueba las 6 partidas en tres ejes (exceso de cantidad, precio, duplicado), calcula el importe del periodo y el ratio acumulado, y el resumen da needs_review; progress_export escribe la hoja de 8 filas en $DSH_HOME/dsh-progress-payment/exports/ y marca la fila duplicada como no contada">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-flow-v5-light.svg" width="100%" alt="Estructura de dsh-progress-payment: un CSV de declaración (7 columnas) y un CSV opcional de línea base del contrato (3 columnas) pasan por progress_ingest y forman un lote; progress_audit comprueba las 6 partidas en tres ejes (exceso de cantidad, precio, duplicado), calcula el importe del periodo y el ratio acumulado, y el resumen da needs_review; progress_export escribe la hoja de 8 filas en $DSH_HOME/dsh-progress-payment/exports/ y marca la fila duplicada como no contada">
 </picture>
 
 ## Instalación en tres pasos
@@ -138,9 +138,9 @@ Reproduce el ejemplo incluido y compara con el archivo dorado:
 node samples/quickstart/run.mjs --check
 ```
 
-![Salida real del quickstart de dsh-progress-payment](docs/assets/quickstart.png)
+![Salida real del quickstart de dsh-progress-payment](https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/quickstart.png)
 
-![Salida real del quickstart de dsh-progress-payment](docs/assets/dsh-progress-payment-demo.gif)
+![Salida real del quickstart de dsh-progress-payment](https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-demo.gif)
 
 *La versión animada de la misma ejecución.*
 

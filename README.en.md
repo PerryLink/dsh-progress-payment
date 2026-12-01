@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-progress-payment-hero-en-dark.webp">
-  <img src="docs/assets/dsh-progress-payment-hero-en-light.webp" width="100%" alt="dsh-progress-payment banner: left column is the wordmark and two value lines; on the right a period sign-off card (period amount 50,763.60, declared 51,627.60, price adjustment −864.00, cumulative 614,145.00, cumulative ratio 84.62%, needs_review), the 3 blocking issues (over quantity 101.5 > 95, price 65.00 ≠ 55.00, duplicate ×2 not counted) and the 8-row export strip (1,291 B, UTF-8 BOM, sha256); all numbers come from the quickstart fixture">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-hero-en-light.webp" width="100%" alt="dsh-progress-payment banner: left column is the wordmark and two value lines; on the right a period sign-off card (period amount 50,763.60, declared 51,627.60, price adjustment −864.00, cumulative 614,145.00, cumulative ratio 84.62%, needs_review), the 3 blocking issues (over quantity 101.5 > 95, price 65.00 ≠ 55.00, duplicate ×2 not counted) and the 8-row export strip (1,291 B, UTF-8 BOM, sha256); all numbers come from the quickstart fixture">
 </picture>
 
 # dsh-progress-payment
@@ -42,8 +42,8 @@ Take the current-period progress-payment declaration submitted by a main contrac
 - **Does not fit:** replacing estimating/settlement software or legal advice; deciding whether a change order, claim, retention, tax or pay ratio is valid (this package flags over-quantity but does not approve variations); OCR of scanned PDFs or images (CSV only); independent quantity/price verification without a contract baseline (without a baseline the declared values are used and the gap is recorded in the issue list).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-progress-payment-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-progress-payment-flow-v5-light.svg" width="100%" alt="dsh-progress-payment structure: a declaration CSV (7 columns) and an optional contract baseline CSV (3 columns) go through progress_ingest into one batch; progress_audit checks the 6 items on three axes (over quantity, price, duplicate), computes the period amount and cumulative ratio, and the summary reports needs_review; progress_export writes the 8-row worksheet under $DSH_HOME/dsh-progress-payment/exports/ and marks the duplicate row as not counted">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-flow-v5-light.svg" width="100%" alt="dsh-progress-payment structure: a declaration CSV (7 columns) and an optional contract baseline CSV (3 columns) go through progress_ingest into one batch; progress_audit checks the 6 items on three axes (over quantity, price, duplicate), computes the period amount and cumulative ratio, and the summary reports needs_review; progress_export writes the 8-row worksheet under $DSH_HOME/dsh-progress-payment/exports/ and marks the duplicate row as not counted">
 </picture>
 
 ## Three-step setup
@@ -145,9 +145,9 @@ Reproduce the bundled sample and compare with the golden file:
 node samples/quickstart/run.mjs --check
 ```
 
-![dsh-progress-payment quickstart terminal output](docs/assets/quickstart.png)
+![dsh-progress-payment quickstart terminal output](https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/quickstart.png)
 
-![dsh-progress-payment quickstart terminal output](docs/assets/dsh-progress-payment-demo.gif)
+![dsh-progress-payment quickstart terminal output](https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-demo.gif)
 
 *The animated version of the same run.*
 
