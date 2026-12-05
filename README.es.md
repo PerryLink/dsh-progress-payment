@@ -11,7 +11,7 @@
 
 Una herramienta puramente local de auditoría de pagos por avance para DeepSeek Harness: lee un CSV de declaración y, opcionalmente, un CSV de línea base del contrato; verifica cantidad y precio partida por partida; calcula el importe del periodo, el acumulado y el ratio acumulado; y exporta una hoja revisable — sin red, sin llamadas al modelo, sin subidas.
 
-Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
