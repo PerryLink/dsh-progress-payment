@@ -11,7 +11,7 @@
 
 Uma ferramenta totalmente local de auditoria de pagamentos por medição para o DeepSeek Harness: lê um CSV de declaração e, opcionalmente, um CSV da linha de base do contrato; confere quantidade e preço item a item; calcula o valor do período, o acumulado e a razão acumulada; e exporta uma planilha revisável — sem rede, sem chamada ao modelo, sem upload.
 
-Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
