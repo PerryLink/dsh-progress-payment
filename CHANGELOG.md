@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Docs: the five README version lines now match `package.json` (0.2.8). The Spanish, Portuguese and Hindi READMEs still declared 0.2.1 and the Chinese and English ones 0.2.7; 33 tests pass unchanged, no code/API change.
+
 ## [0.2.8] - 2026-12-13
 
 ### Changed
