@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-hero-en-light.webp" width="100%" alt="dsh-progress-payment banner: left column is the wordmark and two value lines; on the right a period sign-off card (period amount 50,763.60, declared 51,627.60, price adjustment −864.00, cumulative 614,145.00, cumulative ratio 84.62%, needs_review), the 3 blocking issues (over quantity 101.5 > 95, price 65.00 ≠ 55.00, duplicate ×2 not counted) and the 8-row export strip (1,291 B, UTF-8 BOM, sha256); all numbers come from the quickstart fixture">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-tool-card-2026-12-13.png" width="100%" alt="dsh-progress-payment real tool-result card: the progress_audit call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real progress-payment audit summary (6 items, period 50,763.60 CNY, cumulative 614,145.00 CNY at 84.62%, 3 issues; the same turn also ingests 7 rows / 6 items and exports an 8-row review worksheet)">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>progress_audit</code> tool result — progress-payment audit summary (6 items, period 50,763.60 CNY, cumulative 614,145.00 CNY at 84.62%, 3 issues; the same turn also ingests 7 rows / 6 items and exports an 8-row review worksheet). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-progress-payment
 
@@ -283,7 +282,9 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-Current version `0.2.8`; 33 tests pass (`node --test test/*.test.mjs`). Release gate `node scripts/gate.mjs` = metadata lint + every public acceptance row passing + the counted quickstart row present. The banner and the structure diagram are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow for the four 1440x576 webp banners, hand-written SVG for the 1100x660 structure diagram; every number is copied from `samples/quickstart/expected/result.json`; no benchmark data exists, so no evidence chart is emitted) and both are safe to re-run; `docs/assets/quickstart.png` is a real captured screenshot, kept together with `docs/assets/quickstart.log`.
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-progress-payment-tool-card-2026-12-13.png`: the tool's genuine output on the shipped `samples/quickstart` sample was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links.
+
+Current version `0.2.9`; 33 tests pass (`node --test test/*.test.mjs`). Release gate `node scripts/gate.mjs` = metadata lint + every public acceptance row passing + the counted quickstart row present. The banner and the structure diagram are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow for the four 1440x576 webp banners, hand-written SVG for the 1100x660 structure diagram; every number is copied from `samples/quickstart/expected/result.json`; no benchmark data exists, so no evidence chart is emitted) and both are safe to re-run; `docs/assets/quickstart.png` is a real captured screenshot, kept together with `docs/assets/quickstart.log`.
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `progress-payment`, `construction`, `quantity-surveying`, `csv`, `perrylink`
 

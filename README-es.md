@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-hero-en-light.webp" width="100%" alt="Banner de dsh-progress-payment: a la izquierda el título y dos frases de valor; a la derecha la tarjeta de firmado del periodo (importe del periodo 50,763.60, declarado 51,627.60, ajuste de precio −864.00, acumulado 614,145.00, ratio acumulado 84.62%, needs_review), las 3 incidencias bloqueantes (exceso 101.5 > 95, precio 65.00 ≠ 55.00, duplicado ×2 no contado) y la tira de exportación de 8 filas (1,291 B, UTF-8 BOM, sha256); cifras del ejemplo quickstart">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-progress-payment: la llamada progress_audit expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el resumen de auditoría del pago por avance (6 partidas, importe del periodo 50.763,60 CNY, acumulado 614.145,00 CNY al 84,62%, 3 problemas; el mismo turno también ingiere 7 filas / 6 partidas y exporta una hoja de revisión de 8 filas)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>progress_audit</code> — resumen de auditoría del pago por avance (6 partidas, importe del periodo 50.763,60 CNY, acumulado 614.145,00 CNY al 84,62%, 3 problemas; el mismo turno también ingiere 7 filas / 6 partidas y exporta una hoja de revisión de 8 filas). La sesión es un fixture construido a partir de la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-progress-payment
 
@@ -274,7 +273,9 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-Versión actual `0.2.8`; 33 pruebas pasan (`node --test test/*.test.mjs`). Puerta de publicación `node scripts/gate.mjs` = lint de metadatos + todas las filas públicas de aceptación en verde + la fila contada de quickstart presente. El banner y el diagrama de estructura los genera [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow para los cuatro banners webp de 1440x576, SVG escrito a mano para el diagrama de 1100x660; cada cifra se copia de `samples/quickstart/expected/result.json`; no hay datos de benchmark, así que no se genera gráfico de evidencia) y se pueden volver a ejecutar; `docs/assets/quickstart.png` es una captura real, conservada junto a `docs/assets/quickstart.log`.
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-progress-payment-tool-card-2026-12-13.png`: la salida real de la herramienta sobre la muestra incluida en `samples/quickstart` se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
+
+Versión actual `0.2.9`; 33 pruebas pasan (`node --test test/*.test.mjs`). Puerta de publicación `node scripts/gate.mjs` = lint de metadatos + todas las filas públicas de aceptación en verde + la fila contada de quickstart presente. El banner y el diagrama de estructura los genera [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow para los cuatro banners webp de 1440x576, SVG escrito a mano para el diagrama de 1100x660; cada cifra se copia de `samples/quickstart/expected/result.json`; no hay datos de benchmark, así que no se genera gráfico de evidencia) y se pueden volver a ejecutar; `docs/assets/quickstart.png` es una captura real, conservada junto a `docs/assets/quickstart.log`.
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `progress-payment`, `construction`, `quantity-surveying`, `csv`, `perrylink`
 

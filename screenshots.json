@@ -19,5 +19,35 @@
     "alt": "dsh-progress-payment workflow diagram",
     "caption": "Illustrative mockup: Pipeline diagram: local declaration CSV + contract baseline to integer-cent audit to local worksheet. Schematic, not test evidence.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-progress-payment-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-progress-payment real tool-result card: the progress_audit call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real progress-payment audit summary (6 items, period 50,763.60 CNY, cumulative 614,145.00 CNY at 84.62%, 3 issues; the same turn also ingests 7 rows / 6 items and exports an 8-row review worksheet)",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the progress_audit tool result from a fixture session built with the plugin's real outputs — progress_ingest stores 7 rows / 6 items against a 6-item contract baseline, progress_audit reports a period amount of 50,763.60 CNY, a cumulative 614,145.00 CNY at 84.62% and 3 issues, and progress_export writes an 8-row review worksheet. Not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T13:20:03.465Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-q/toolview-progress-payment-20261213/session.v4.jsonl",
+    "session_id": "toolview-progress-payment-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-q/scripts/capture-real-q.mjs <token-url-file> toolview-progress-payment-20261213 progress_audit docs/assets/dsh-progress-payment-tool-card-2026-12-13.png capture-facts.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"progress_audit\"]",
+      "card_state_ok": "[data-tool=\"progress_audit\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"progress_audit\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares 3 real tool calls (progress_ingest → progress_audit → progress_export); the capture expands the single [data-tool=\"progress_audit\"] card",
+      "card data-state == \"ok\" (data-variant \"others\")",
+      "card innerText contains \"progress_audit\" and the real batch id (pg_…) argument",
+      "output section is the tool's real render() text: \"进度款审核：6 个清单项，本期 50763.60 CNY，累计 614145.00 CNY（84.62%），3 个问题\"",
+      "the same fixture session contains the real outputs \"进度款申报：6 个清单项 / 7 行，合同基准 6 项\" and \"审核底稿 8 行\"",
+      "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+    ],
+    "image_sha256": "34561e835f348ea88f02687653a4460531afc5c0a8c0fe23aa02457c11c7b88e",
+    "image_bytes": 105220
   }
 ]

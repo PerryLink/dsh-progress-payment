@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-hero-en-light.webp" width="100%" alt="dsh-progress-payment बैनर: बाईं ओर शीर्षक और मूल्य की दो पंक्तियाँ; दाईं ओर अवधि हस्ताक्षर कार्ड (अवधि राशि 50,763.60, घोषित 51,627.60, मूल्य समायोजन −864.00, संचित 614,145.00, संचित अनुपात 84.62%, needs_review), 3 अवरोधक समस्याएँ (मात्रा 101.5 > 95, मूल्य 65.00 ≠ 55.00, दोहराव ×2 गिना नहीं गया) और 8 पंक्तियों की निर्यात पट्टी (1,291 B, UTF-8 BOM, sha256); आँकड़े quickstart नमूने से">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-tool-card-2026-12-13.png" width="100%" alt="dsh-progress-payment का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में progress_audit कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और प्रगति-भुगतान ऑडिट सारांश (6 मदें, अवधि राशि 50,763.60 CNY, संचयी 614,145.00 CNY 84.62% पर, 3 समस्याएँ; उसी टर्न में ingest 7 पंक्तियाँ / 6 मदें और 8-पंक्ति समीक्षा वर्कशीट निर्यात भी)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>progress_audit</code> टूल-परिणाम का Web UI रेंडर — प्रगति-भुगतान ऑडिट सारांश (6 मदें, अवधि राशि 50,763.60 CNY, संचयी 614,145.00 CNY 84.62% पर, 3 समस्याएँ; उसी टर्न में ingest 7 पंक्तियाँ / 6 मदें और 8-पंक्ति समीक्षा वर्कशीट निर्यात भी)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-progress-payment
 
@@ -274,7 +273,9 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-वर्तमान संस्करण `0.2.8`; 33 टेस्ट पास (`node --test test/*.test.mjs`)। रिलीज़ गेट `node scripts/gate.mjs` = मेटाडेटा lint + सभी सार्वजनिक स्वीकृति पंक्तियाँ पास + counted quickstart पंक्ति मौजूद। बैनर और संरचना चित्र [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप से बनते हैं (चार 1440x576 webp बैनर Pillow से, 1100x660 संरचना चित्र हाथ से लिखे SVG से; हर आँकड़ा `samples/quickstart/expected/result.json` से शब्दशः लिया गया है; कोई benchmark डेटा नहीं है, इसलिए evidence चार्ट नहीं बनता) और दोबारा चलाए जा सकते हैं; `docs/assets/quickstart.png` वास्तविक कैप्चर है, `docs/assets/quickstart.log` के साथ रखा गया है।
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-progress-payment-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
+
+वर्तमान संस्करण `0.2.9`; 33 टेस्ट पास (`node --test test/*.test.mjs`)। रिलीज़ गेट `node scripts/gate.mjs` = मेटाडेटा lint + सभी सार्वजनिक स्वीकृति पंक्तियाँ पास + counted quickstart पंक्ति मौजूद। बैनर और संरचना चित्र [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप से बनते हैं (चार 1440x576 webp बैनर Pillow से, 1100x660 संरचना चित्र हाथ से लिखे SVG से; हर आँकड़ा `samples/quickstart/expected/result.json` से शब्दशः लिया गया है; कोई benchmark डेटा नहीं है, इसलिए evidence चार्ट नहीं बनता) और दोबारा चलाए जा सकते हैं; `docs/assets/quickstart.png` वास्तविक कैप्चर है, `docs/assets/quickstart.log` के साथ रखा गया है।
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `progress-payment`, `construction`, `quantity-surveying`, `csv`, `perrylink`
 

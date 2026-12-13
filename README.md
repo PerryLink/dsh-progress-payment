@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-hero-zh-light.webp" width="100%" alt="dsh-progress-payment 横幅：左侧标题与两行价值句；右侧本期签认卡（本期金额 50,763.60 元、申报 51,627.60、价差 −864.00、累计 614,145.00、累计比例 84.62%、needs_review）、3 条阻塞问题（超量 101.5>95、单价 65.00≠55.00、重复项 ×2 不计入）和导出条（底稿 8 行、1,291 B、UTF-8 BOM、sha256）；数字取自 quickstart 金标样例">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-progress-payment/main/docs/assets/dsh-progress-payment-tool-card-2026-12-13.png" width="100%" alt="dsh-progress-payment 真实工具结果卡片：DeepSeek Harness Web UI 中 progress_audit 工具调用展开后的输入参数与工具真实返回的进度款审核摘要（6 个清单项，本期 50,763.60 CNY，累计 614,145.00 CNY（84.62%），3 个问题；同一轮还有 ingest 7 行 / 6 个清单项与 8 行审核底稿导出）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>progress_audit</code> 工具结果的真实渲染——进度款审核摘要（6 个清单项，本期 50,763.60 CNY，累计 614,145.00 CNY（84.62%），3 个问题；同一轮还有 ingest 7 行 / 6 个清单项与 8 行审核底稿导出）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-progress-payment
 
@@ -266,7 +265,9 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-当前版本 `0.2.8`，33 项测试通过（`node --test test/*.test.mjs`）。发布门禁 `node scripts/gate.mjs` = 元数据 lint + 公开验收行全过 + quickstart 金标行存在。开头横幅与结构图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Pillow 出 1440×576 深浅双版 webp，手写 SVG 出 1100×660 结构图；图内数字逐字取自 `samples/quickstart/expected/result.json`；没有 benchmark 数据，所以不生成 evidence 图），可重复执行；`docs/assets/quickstart.png` 为真实运行截图，配合 `docs/assets/quickstart.log` 保留。
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-progress-payment-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
+
+当前版本 `0.2.9`，33 项测试通过（`node --test test/*.test.mjs`）。发布门禁 `node scripts/gate.mjs` = 元数据 lint + 公开验收行全过 + quickstart 金标行存在。开头横幅与结构图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Pillow 出 1440×576 深浅双版 webp，手写 SVG 出 1100×660 结构图；图内数字逐字取自 `samples/quickstart/expected/result.json`；没有 benchmark 数据，所以不生成 evidence 图），可重复执行；`docs/assets/quickstart.png` 为真实运行截图，配合 `docs/assets/quickstart.log` 保留。
 
 Topics：`dsh`、`dsh-plugin`、`deepseek-harness`、`progress-payment`、`construction`、`quantity-surveying`、`csv`、`perrylink`
 

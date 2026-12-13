@@ -6,6 +6,12 @@
 
 - Docs: the five README version lines now match `package.json` (0.2.8). The Spanish, Portuguese and Hindi READMEs still declared 0.2.1 and the Chinese and English ones 0.2.7; 33 tests pass unchanged, no code/API change.
 
+## [0.2.9] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-progress-payment-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool results are this plugin's genuine `progress_ingest` / `progress_audit` / `progress_export` output on `samples/quickstart/input` (7 rows / 6 items against a 6-item contract baseline; period amount 50,763.60 CNY, cumulative 614,145.00 CNY at 84.62%, 3 issues; 8-row review worksheet). `capture.json` (new) and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256. README version lines synced to 0.2.9. Generated banner/flow/demo images stay in docs/assets. No code/API change.
+
 ## [0.2.8] - 2026-12-13
 
 ### Changed
