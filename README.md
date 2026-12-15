@@ -15,10 +15,10 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1--rc.3%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-progress-payment?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-progress-payment)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-progress-payment/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-progress-payment/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#兼容性)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#兼容性)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-progress-payment?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-progress-payment/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-progress-payment?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-progress-payment)
@@ -103,7 +103,7 @@ dsh plugin --profile <profile> add dsh-progress-payment
 
 - `progress_ingest`：`batch_id`、`rows`、`items`、`contract_items`、`declaration_sha256`、`contract_sha256`；同一对 CSV 的 `batch_id` 是确定的，但批次只存在当前会话内存，不落盘。
 - `progress_audit`：`items[]` 给出每个清单项的合同量/单价、本期完成量、累计完成量、本期金额、累计金额、合同金额、累计比例和问题代码；`issues[]` 按行号排序；`summary` 给出本期/申报/合同金额、差额、累计比例、问题计数和 `status`（`ok` / `needs_review`）；金额都是整数分。
-- `progress_export`：审核底稿 CSV（UTF-8 BOM，Excel 直接打开不乱码），表头为 `行号,清单编码,名称,单位,合同量,合同单价(元),本期完成量,累计完成量,本期金额(元),累计金额(元),累计比例(%),是否计入,问题代码,问题说明`；一行一条申报记录，重复行标 `是否计入=否`；写到 `$DSH_HOME/dsh-progress-payment/exports/`，返回路径、行数、字节数和 sha256。
+- `progress_export`：审核底稿 CSV（UTF-8 BOM，Excel 直接打开不乱码），表头为 `行号,清单编码,名称,单位,合同量,合同单价(元),本期完成量,累计完成量,本期金额(元),累计金额(元),累计比例(%),是否计入,问题代码,问题说明`；一行一条申报记录，重复行标 `是否计入=否`；写到 `$DSH_HOME/dsh-progress-payment/exports/`，返回路径、行数（含表头的底稿行数）、字节数和 sha256。
 - **不改原 CSV**，不上传、不联网、不调用模型。
 
 ### 审核规则
@@ -238,7 +238,7 @@ node samples/quickstart/run.mjs --check
 
 | 维度 | 状态 |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `>=24.9.0 <25` |
 | 平台 | 全平台；仅本地文件 |
 | 数据 | 不联网、不调用模型、不上传 |

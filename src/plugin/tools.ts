@@ -139,7 +139,7 @@ export function createTools(deps: ToolDeps) {
   const exportCsv = defineTool({
     name: 'progress_export',
     description:
-      'Run the audit again and write the review worksheet CSV (one row per declaration line, duplicate rows marked counted=no) under $DSH_HOME/dsh-progress-payment/exports; returns path, rows and sha256. Local R1 write.',
+      'Run the audit again and write the review worksheet CSV (one row per declaration line, duplicate rows marked counted=no) under $DSH_HOME/dsh-progress-payment/exports; returns path, rows (worksheet rows including the header) and sha256. Local R1 write.',
     parameters: {
       batch_id: { type: 'string', required: true },
       filename: { type: 'string' },

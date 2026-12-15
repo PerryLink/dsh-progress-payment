@@ -33,3 +33,9 @@ test('toCsv quotes commas, quotes and newlines and ends with one newline', () =>
   assert.equal(toCsv([['a', 'b,c'], ['d"e', 'f']]), 'a,"b,c"\n"d""e",f\n')
   assert.equal(toCsv([]), '')
 })
+
+test('toCsv neutralizes formula prefixes but keeps plain numbers', () => {
+  assert.equal(toCsv([['=1+1']]), "'=1+1\n")
+  assert.equal(toCsv([['@cmd']]), "'@cmd\n")
+  assert.equal(toCsv([['-1.5']]), '-1.5\n')
+})
