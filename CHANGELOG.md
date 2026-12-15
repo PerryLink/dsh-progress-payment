@@ -2,9 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.10] - 2026-12-15
+
 ### Fixed
 
-- Docs: the five README version lines now match `package.json` (0.2.8). The Spanish, Portuguese and Hindi READMEs still declared 0.2.1 and the Chinese and English ones 0.2.7; 33 tests pass unchanged, no code/API change.
+- Release 0.2.10: five-language README current-version lines now match `package.json` at 0.2.10.
+- Security, correctness, documentation, and DSH 0.3.x compatibility fixes from the 2026-12-14 audit; peer dependencies and docs aligned to the 0.3 line.
 
 ## [0.2.9] - 2026-12-13
 
