@@ -25,6 +25,19 @@ export function createBatchTable(): { get(key: string): ProgressBatch | undefine
   }
 }
 
+export { certifyProgressPaymentV2 } from '../v2-domain-ops.js'
+export type {
+  PaymentRuleSnapshot,
+  ProgressBillingInput,
+  ProgressCertificate,
+} from '../v2-domain-ops.js'
+
 export async function apply(ctx: Context): Promise<void> {
-  for (const tool of createTools({ batches: createBatchTable(), baseDir: resolveBaseDir() })) ctx.tools.register(tool)
+  for (const tool of createTools({ batches: createBatchTable(), baseDir: resolveBaseDir() })) {
+    if (typeof ctx.effect === 'function') {
+      ctx.effect(() => ctx.tools.register(tool))
+    } else {
+      ctx.tools.register(tool)
+    }
+  }
 }
