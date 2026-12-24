@@ -5,7 +5,7 @@
 [中文](README.md) | [English](README-en.md) | हिन्दी
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Zero runtime dependencies, integer-cent math, no network calls
+DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Zero runtime dependencies, integer-cent math, no network calls
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -83,7 +83,7 @@ node samples/quickstart/run.mjs --check
 
 | आयाम | आवश्यकता |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.4.0-alpha.1 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | रनटाइम निर्भरताएँ | कोई नहीं (शून्य रनटाइम निर्भरताएँ) |
 | प्लेटफ़ॉर्म | DSH चलाने वाला कोई भी वातावरण (शुद्ध ESM) |
