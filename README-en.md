@@ -42,6 +42,8 @@ node samples/quickstart/run.mjs --check
 
 Uninstall with `dsh plugin --profile web remove dsh-progress-payment`.
 
+**First-run chat prompt:** *"Audit this progress-payment claim against the contract baseline CSV with `dsh-progress-payment` and list quantity/price variances."*
+
 ## Core Capabilities
 
 - **Contract Baseline Authority**: Uses the contract baseline's quantity and unit price whenever provided, flagging declaration discrepancies (`E_PROGRESS_CONTRACT_MISMATCH`, `E_PROGRESS_PRICE_MISMATCH`) and reporting `price_adjustment_cents`.

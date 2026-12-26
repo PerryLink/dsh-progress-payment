@@ -42,6 +42,8 @@ node samples/quickstart/run.mjs --check
 
 卸载命令：`dsh plugin --profile web remove dsh-progress-payment`。
 
+**首跑对话示例**：*「用 `dsh-progress-payment` 核对本期工程进度款申报表与合同基准 CSV，列出超合同量、单价偏差与核减金额。」*
+
 ## 核心能力
 
 - **合同基准优先核算**：提供合同基准 CSV 时严格以基准合同量与合同单价为准，申报自带合同量/单价不一致即报 `E_PROGRESS_CONTRACT_MISMATCH` 或 `E_PROGRESS_PRICE_MISMATCH`，同时给出 `price_adjustment_cents` 差额。
