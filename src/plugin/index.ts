@@ -33,11 +33,14 @@ export type {
 } from '../v2-domain-ops.js'
 
 export async function apply(ctx: Context): Promise<void> {
-  for (const tool of createTools({ batches: createBatchTable(), baseDir: resolveBaseDir() })) {
-    if (typeof ctx.effect === 'function') {
-      ctx.effect(() => ctx.tools.register(tool))
-    } else {
-      ctx.tools.register(tool)
+  const registerTools = () => {
+    const disposers = createTools({ batches: createBatchTable(), baseDir: resolveBaseDir() }).map((tool) => ctx.tools.register(tool))
+    return () => {
+      for (let i = disposers.length - 1; i >= 0; i -= 1) {
+        if (typeof disposers[i] === 'function') disposers[i]()
+      }
     }
   }
+  if (typeof ctx.effect === 'function') ctx.effect(registerTools, 'dsh-progress-payment: tools')
+  else registerTools()
 }

@@ -5,7 +5,7 @@
 [English](README-en.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 零运行时依赖、整数分金额核算、无网络请求
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 零运行时依赖、整数分金额核算、无网络请求
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -13,6 +13,11 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 零运行�
 <!-- /automd:npm-downloads -->
 
 ![dsh-progress-payment 工具结果卡片截图](docs/assets/dsh-progress-payment-tool-card-2026-12-13.png)
+
+
+### 装完后第一句试试
+
+> 帮我审一下这期进度款申报，按合同基准核对超量和单价，把问题清单导成底稿。
 
 ## 简介
 
@@ -43,6 +48,11 @@ node samples/quickstart/run.mjs --check
 卸载命令：`dsh plugin --profile web remove dsh-progress-payment`。
 
 **首跑对话示例**：*「用 `dsh-progress-payment` 核对本期工程进度款申报表与合同基准 CSV，列出超合同量、单价偏差与核减金额。」*
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -85,7 +95,7 @@ node samples/quickstart/run.mjs --check
 
 | 维度 | 要求 |
 |---|---|
-| DeepSeek Harness | `>=0.4.0-alpha.1 <0.5.0-0` |
+| DeepSeek Harness | `>=0.4.0-rc.1 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | 运行时依赖 | 无（零运行时依赖） |
 | 平台 | 所有支持 DSH 的桌面与服务器环境（纯 ESM） |
