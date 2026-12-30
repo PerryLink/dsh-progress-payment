@@ -79,7 +79,7 @@ export function createTools(deps: ToolDeps) {
   const ingest = defineTool({
     name: 'progress_ingest',
     description:
-      'Import one current-period progress declaration CSV (item code, name, unit, contract qty, contract unit price, period qty, cumulative qty) and an optional contract baseline; stores the batch in session memory; no file is written.',
+      'Import one current-period progress declaration CSV (item code, name, unit, contract qty, contract unit price, period qty, cumulative qty) and an optional contract baseline; stores the batch in…',
     parameters: {
       declaration_csv: { type: 'string', required: true },
       contract_csv: { type: 'string' },
@@ -111,7 +111,7 @@ export function createTools(deps: ToolDeps) {
   const audit = defineTool({
     name: 'progress_audit',
     description:
-      'Audit a stored declaration: period amount in integer cents, cumulative ratio, over-contract quantity, contract/declared unit-price mismatch, cumulative-over-contract and duplicate item codes. Returns the problem list; amounts stay in integer cents. Read-only.',
+      'Audit a stored declaration: period amount in integer cents, cumulative ratio, over-contract quantity, contract/declared unit-price mismatch, cumulative-over-contract and duplicate item codes.',
     parameters: {
       batch_id: { type: 'string', required: true },
       price_tolerance_bps: { type: 'number' },
@@ -130,6 +130,7 @@ export function createTools(deps: ToolDeps) {
       },
       render: (_args, value) => text(auditSentence(value as unknown as AuditResult)),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const batch = requireBatch(deps, args.batch_id)
       return auditBatch(batch, { price_tolerance_bps: args.price_tolerance_bps ?? 0 })
@@ -139,7 +140,7 @@ export function createTools(deps: ToolDeps) {
   const exportCsv = defineTool({
     name: 'progress_export',
     description:
-      'Run the audit again and write the review worksheet CSV (one row per declaration line, duplicate rows marked counted=no) under $DSH_HOME/dsh-progress-payment/exports; returns path, rows (worksheet rows including the header) and sha256. Local R1 write.',
+      'Run the audit again and write the review worksheet CSV (one row per declaration line, duplicate rows marked counted=no) under $DSH_HOME/dsh-progress-payment/exports; returns path, rows…',
     parameters: {
       batch_id: { type: 'string', required: true },
       filename: { type: 'string' },
