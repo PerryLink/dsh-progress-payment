@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Progress payment",
-    "description": "按合同基准确认本期进度款：整数分金额、累计比例、超量/单价/重复项问题清单 → 审核底稿 CSV。"
+    "description": "按合同基准确认本期进度款：整数分金额、累计比例、超量/单价/重复项问题清单 → 审核底稿 CSV。",
+    "detail": "docs/MARKET-zh.md"
   }
 }
